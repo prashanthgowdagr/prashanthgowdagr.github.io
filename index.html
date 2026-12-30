@@ -2,1437 +2,304 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Prashanth Gowda G R | Site Reliability & DevOps Engineer</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description"
-        content="Portfolio of Prashanth Gowda G R — Site Reliability & DevOps Engineer automating cloud infrastructure on AWS & Azure with Kubernetes, Terraform, GitLab CI/CD, and modern monitoring." />
-
-  <!-- Security: Content Security Policy -->
-  <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; font-src 'self';" />
-
-  <!-- SEO: Canonical URL -->
+  <title>Prashanth Gowda G R — Site Reliability &amp; Platform Engineer</title>
+  <meta name="description" content="Prashanth Gowda G R is a Site Reliability and Platform Engineer in Bengaluru with 5.5+ years running AWS and Kubernetes platforms: EKS migrations, Terraform, Kafka, Airflow, NiFi, CI/CD and observability." />
   <link rel="canonical" href="https://prashanthgowdagr.github.io/" />
-
-  <!-- SEO: Open Graph / Social Sharing -->
-  <meta property="og:title" content="Prashanth Gowda G R | Site Reliability & DevOps Engineer" />
-  <meta property="og:description" content="Portfolio of Prashanth Gowda G R — SRE & DevOps Engineer automating cloud infrastructure on AWS & Azure with Kubernetes, Terraform, and modern monitoring." />
+  <meta property="og:title" content="Prashanth Gowda G R — Site Reliability &amp; Platform Engineer" />
+  <meta property="og:description" content="5.5+ years running AWS and Kubernetes platforms in production. EKS, Terraform, Kafka, Airflow, CI/CD, observability. Bengaluru, India." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://prashanthgowdagr.github.io/" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Prashanth Gowda G R | SRE & DevOps Engineer" />
-  <meta name="twitter:description" content="Portfolio — SRE & DevOps Engineer automating cloud infrastructure on AWS & Azure." />
-
-  <!-- SEO: Favicon (inline SVG) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🚀</text></svg>" />
-
-
-  <style>
-    html {
-      scroll-behavior: smooth;
-    }
-
-    :root {
-      --ocean-dark: #010e3d;
-      --ocean-mid: #022658;
-      --ocean-light: #034f82;
-      --card-bg: rgba(15, 23, 42, 0.72);
-      --card-bg-soft: rgba(15, 23, 42, 0.68);
-      --text-main: #e2e8f0;
-      --text-muted: #94a3b8;
-      --accent: #0ea5e9;
-      --accent-soft: rgba(14, 165, 233, 0.15);
-      --border-subtle: rgba(148, 163, 184, 0.2);
-      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.5);
-      --radius-card: 26px;
-      --radius-pill: 999px;
-      --section-gap: 2.5rem;
-      --transition-fast: 180ms ease-out;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
-        "Segoe UI", sans-serif;
-      color: var(--text-main);
-      background:
-        radial-gradient(circle at 0% 0%, rgba(14, 165, 233, 0.08), transparent 55%),
-        radial-gradient(circle at 100% 100%, rgba(99, 102, 241, 0.06), transparent 55%),
-        linear-gradient(145deg, var(--ocean-dark), var(--ocean-mid) 40%, var(--ocean-light));
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .page-shell {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 1.5rem 1.25rem 3.5rem;
-    }
-
-    @media (min-width: 768px) {
-      .page-shell {
-        padding: 2.5rem 1.5rem 4.5rem;
-      }
-    }
-
-    /* Top nav */
-    .top-nav {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      background: linear-gradient(
-        to bottom,
-        rgba(2, 6, 23, 0.7),
-        rgba(2, 6, 23, 0.3),
-        transparent
-      );
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.45);
-      padding: 0.4rem 0.9rem;
-      margin: 0 auto 1.2rem;
-      max-width: 780px;
-    }
-
-    .top-nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .brand-mark {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: #e2e8f0;
-      font-size: 0.9rem;
-      font-weight: 550;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .brand-logo-circle {
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      background: conic-gradient(
-        from 190deg,
-        #22d3ee,
-        #0ea5e9,
-        #6366f1,
-        #22c55e,
-        #22d3ee
-      );
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.6);
-    }
-
-    .brand-logo-circle span {
-      width: 11px;
-      height: 11px;
-      border-radius: 999px;
-      background: #020617;
-    }
-
-    .nav-links {
-      display: none;
-      font-size: 0.85rem;
-    }
-
-    @media (min-width: 768px) {
-      .nav-links {
-        display: flex;
-        gap: 0.65rem;
-      }
-    }
-
-    .nav-link {
-      border-radius: 999px;
-      padding: 0.35rem 0.7rem;
-      color: #cbd5f5;
-      text-decoration: none;
-      border: 1px solid transparent;
-      transition: background var(--transition-fast),
-        border-color var(--transition-fast),
-        color var(--transition-fast),
-        transform var(--transition-fast);
-      font-weight: 500;
-    }
-
-    .nav-link:hover {
-      background: rgba(15, 23, 42, 0.75);
-      border-color: rgba(148, 163, 184, 0.7);
-      color: #e0f2fe;
-      transform: translateY(-1px);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .nav-cta,
-    .nav-ghost {
-      padding: 0.4rem 0.95rem;
-      border-radius: 999px;
-      border: 1px solid rgba(56, 189, 248, 0.8);
-      background: radial-gradient(circle at 0% 0%, #22d3ee, #0ea5e9);
-      color: #0f172a;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.7);
-      transition: transform var(--transition-fast),
-        box-shadow var(--transition-fast),
-        filter var(--transition-fast);
-      white-space: nowrap;
-    }
-
-    .nav-cta:hover {
-      transform: translateY(-1px) scale(1.02);
-      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.85);
-      filter: brightness(1.02);
-    }
-
-    .nav-ghost {
-      background: rgba(15, 23, 42, 0.02);
-      border-color: rgba(148, 163, 184, 0.7);
-      color: #e2e8f0;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.6);
-    }
-
-    .nav-ghost:hover {
-      background: rgba(15, 23, 42, 0.2);
-      transform: translateY(-1px);
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.85);
-    }
-
-    /* Main layout cards */
-    .card {
-      background: var(--card-bg-soft);
-      border-radius: var(--radius-card);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      box-shadow: var(--shadow-soft);
-      padding: 1.6rem 1.4rem;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      margin-bottom: var(--section-gap);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card {
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-          circle at 0% 0%,
-          rgba(56, 189, 248, 0.06),
-          transparent 55%
-        ),
-        radial-gradient(
-          circle at 100% 100%,
-          rgba(129, 140, 248, 0.08),
-          transparent 55%
-        );
-      opacity: 0.4;
-      pointer-events: none;
-    }
-
-    .card-inner {
-      position: relative;
-      z-index: 1;
-    }
-
-    @media (min-width: 768px) {
-      .card {
-        padding: 2rem 2.1rem;
-      }
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.1rem;
-    }
-
-    .card-title-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .card-eyebrow {
-      font-size: 0.78rem;
-
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #7dd3fc;
-      font-weight: 600;
-    }
-
-    .card-title {
-      font-size: 1.15rem;
-      font-weight: 650;
-      letter-spacing: 0.02em;
-      color: #f1f5f9;
-    }
-
-    .card-subtitle {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.25rem 0.8rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      background: rgba(14, 165, 233, 0.15);
-      font-size: 0.78rem;
-      font-weight: 550;
-      color: #e0f2fe;
-      white-space: nowrap;
-    }
-
-    .pill-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: linear-gradient(145deg, #22c55e, #84cc16);
-    }
-
-    /* Hero section */
-    .hero-card {
-      margin-top: 0.5rem;
-    }
-
-    .hero-layout {
-      display: flex;
-      flex-direction: column;
-      gap: 1.4rem;
-    }
-
-    @media (min-width: 840px) {
-      .hero-layout {
-        flex-direction: row;
-        align-items: stretch;
-      }
-    }
-
-    .hero-main {
-      flex: 2;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .hero-name {
-      font-size: clamp(1.7rem, 3vw, 2.2rem);
-      font-weight: 750;
-      letter-spacing: -0.03em;
-      color: #f8fafc;
-    }
-
-    .hero-role {
-      font-size: 1rem;
-      font-weight: 550;
-      color: #38bdf8;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-    }
-
-    .hero-tagline {
-      font-size: 0.96rem;
-      color: var(--text-muted);
-      max-width: 32rem;
-      line-height: 1.6;
-    }
-
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 0.3rem;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.25rem 0.75rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(30, 41, 59, 0.7);
-      font-size: 0.78rem;
-      color: #cbd5e1;
-    }
-
-    .badge-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: #38bdf8;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      margin-top: 0.5rem;
-    }
-
-    .btn {
-      border-radius: var(--radius-pill);
-      padding: 0.55rem 1.1rem;
-      font-size: 0.86rem;
-      font-weight: 600;
-      border: 1px solid transparent;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      cursor: pointer;
-      transition: transform var(--transition-fast),
-        box-shadow var(--transition-fast),
-        background var(--transition-fast),
-        color var(--transition-fast),
-        border-color var(--transition-fast);
-    }
-
-    .btn-primary {
-      background: radial-gradient(circle at 0% 0%, #22d3ee, #0ea5e9);
-      border-color: rgba(56, 189, 248, 0.9);
-      color: #0f172a;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.6);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.85);
-      filter: brightness(1.02);
-    }
-
-    .btn-ghost {
-      background: rgba(30, 41, 59, 0.4);
-      border-color: rgba(148, 163, 184, 0.4);
-      color: #e2e8f0;
-    }
-
-    .btn-ghost:hover {
-      background: rgba(15, 23, 42, 0.04);
-      transform: translateY(-1px);
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.55);
-    }
-
-    .btn-icon {
-      font-size: 1rem;
-      line-height: 1;
-    }
-
-    .hero-contact {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 0.75rem;
-    }
-
-    .contact-item {
-      display: inline-flex;
-      gap: 0.4rem;
-      align-items: center;
-    }
-
-    .contact-label {
-      font-weight: 500;
-      color: #f1f5f9;
-    }
-
-    .contact-link {
-      color: #38bdf8;
-      text-decoration: none;
-    }
-
-    .contact-link:hover {
-      text-decoration: underline;
-    }
-
-    .hero-side {
-      flex: 1.2;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.9rem;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.7rem;
-    }
-
-    .stat-pill {
-      border-radius: 1.2rem;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      background: rgba(30, 41, 59, 0.6);
-      padding: 0.8rem 0.9rem;
-      font-size: 0.78rem;
-    }
-
-    .stat-label {
-      color: var(--text-muted);
-      margin-bottom: 0.1rem;
-    }
-
-    .stat-value {
-      font-weight: 650;
-      font-size: 0.92rem;
-      color: #f1f5f9;
-    }
-
-    .hero-tag-card {
-      border-radius: 1.3rem;
-      border: 1px dashed rgba(148, 163, 184, 0.3);
-      background: rgba(30, 41, 59, 0.5);
-      padding: 0.85rem 0.9rem;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    .hero-tag-card strong {
-      color: #f1f5f9;
-      font-weight: 600;
-    }
-
-    /* Generic section layouts */
-    .two-col {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-      gap: 1.6rem;
-    }
-
-    @media (max-width: 840px) {
-      .two-col {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .section-body {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-    }
-
-    .list {
-      margin-top: 0.7rem;
-      list-style: none;
-      display: grid;
-      gap: 0.45rem;
-      font-size: 0.88rem;
-      color: var(--text-main);
-    }
-
-    .list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.5rem;
-    }
-
-    .bullet-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      margin-top: 0.34rem;
-      flex-shrink: 0;
-      background: linear-gradient(145deg, #38bdf8, #6366f1);
-    }
-
-    /* Experience timeline */
-    .timeline {
-      position: relative;
-      margin-top: 0.6rem;
-      padding-left: 0.35rem;
-    }
-
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 8px;
-      top: 0.4rem;
-      bottom: 0.4rem;
-      width: 1.5px;
-      background: linear-gradient(to bottom, #7dd3fc, #6366f1);
-      opacity: 0.9;
-    }
-
-    .timeline-item {
-      position: relative;
-      padding-left: 1.7rem;
-      padding-bottom: 1.2rem;
-    }
-
-    .timeline-item:last-child {
-      padding-bottom: 0;
-    }
-
-    .timeline-node {
-      position: absolute;
-      left: 2px;
-      top: 0.35rem;
-      width: 12px;
-      height: 12px;
-      border-radius: 999px;
-      border: 2px solid #e0f2fe;
-      background: radial-gradient(circle at 30% 30%, #eff6ff, #0ea5e9);
-      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.6);
-    }
-
-    .timeline-role {
-      font-size: 0.95rem;
-      font-weight: 650;
-      color: #f1f5f9;
-    }
-
-    .timeline-org {
-      font-size: 0.9rem;
-      color: #38bdf8;
-      font-weight: 550;
-      margin-top: 0.05rem;
-    }
-
-    .timeline-meta {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 0.12rem;
-    }
-
-    .timeline-points {
-      margin-top: 0.45rem;
-      list-style: none;
-      display: grid;
-      gap: 0.3rem;
-      font-size: 0.84rem;
-      color: var(--text-main);
-    }
-
-    .nested-roles {
-      margin-top: 1rem;
-      border-left: 1px solid rgba(148, 163, 184, 0.2);
-      padding-left: 1.2rem;
-      margin-left: -0.2rem;
-    }
-    .nested-role {
-      margin-bottom: 1.5rem;
-    }
-    .nested-role:last-child {
-      margin-bottom: 0.5rem;
-    }
-
-    /* Skills grid */
-    .pill-section {
-      display: grid;
-      gap: 1.1rem;
-      margin-top: 0.6rem;
-    }
-
-    .pill-group-label {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #7dd3fc;
-      font-weight: 600;
-      margin-bottom: 0.3rem;
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .tag {
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      font-size: 0.78rem;
-      background: rgba(30, 41, 59, 0.6);
-      color: #cbd5e1;
-      white-space: nowrap;
-    }
-
-    .tag-strong {
-      border-color: rgba(56, 189, 248, 0.5);
-      background: rgba(14, 165, 233, 0.15);
-    }
-
-    /* Project cards inside */
-    .project-grid {
-      display: grid;
-      gap: 0.8rem;
-      margin-top: 0.6rem;
-    }
-
-    .project-card {
-      border-radius: 1.1rem;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      background: rgba(30, 41, 59, 0.5);
-      padding: 0.8rem 0.9rem;
-      font-size: 0.86rem;
-    }
-
-    .project-title {
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: #f1f5f9;
-      margin-bottom: 0.15rem;
-    }
-
-    .project-meta {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 0.35rem;
-    }
-
-    .project-body {
-      font-size: 0.86rem;
-      color: #cbd5e1;
-      line-height: 1.6;
-    }
-
-    /* Certifications layout */
-    .cert-list {
-      list-style: none;
-      margin-top: 0.6rem;
-      display: grid;
-      gap: 0.4rem;
-      font-size: 0.86rem;
-    }
-
-    .cert-list li {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .cert-label {
-      font-weight: 550;
-      color: #f1f5f9;
-    }
-
-    .footer-note {
-      text-align: center;
-      margin-top: 1.4rem;
-      font-size: 0.8rem;
-      color: rgba(226, 232, 240, 0.9);
-    }
-
-    .footer-note a {
-      color: #e0f2fe;
-      text-decoration: none;
-    }
-
-    .footer-note a:hover {
-      text-decoration: underline;
-    }
-
-    /* Skip-to-content link (accessibility) */
-    .skip-link {
-      position: absolute;
-      top: -100%;
-      left: 1rem;
-      padding: 0.5rem 1rem;
-      background: #0ea5e9;
-      color: #0f172a;
-      border-radius: 0 0 8px 8px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      z-index: 100;
-      text-decoration: none;
-      transition: top 0.2s;
-    }
-
-    .skip-link:focus {
-      top: 0;
-    }
-
-    /* Profile photo in hero */
-    .hero-photo {
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid rgba(56, 189, 248, 0.7);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
-      flex-shrink: 0;
-    }
-
-    .hero-name-row {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    /* Mobile hamburger menu */
-    .hamburger {
-      display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0.3rem;
-      z-index: 25;
-    }
-
-    .hamburger span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: #e2e8f0;
-      margin: 4px 0;
-      border-radius: 2px;
-      transition: transform 0.25s, opacity 0.25s;
-    }
-
-    @media (max-width: 767px) {
-      .hamburger {
-        display: block;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: rgba(2, 6, 23, 0.92);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border-radius: 0 0 16px 16px;
-        padding: 0.6rem 0.9rem;
-        flex-direction: column;
-        gap: 0.3rem;
-        border: 1px solid rgba(148, 163, 184, 0.3);
-        border-top: none;
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .hamburger.active span:nth-child(1) {
-        transform: rotate(45deg) translate(4px, 4px);
-      }
-      .hamburger.active span:nth-child(2) {
-        opacity: 0;
-      }
-      .hamburger.active span:nth-child(3) {
-        transform: rotate(-45deg) translate(4px, -4px);
-      }
-    }
-  </style>
+  <meta property="og:image" content="https://prashanthgowdagr.github.io/prashanth.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#1e3a2f" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; base-uri 'self'; form-action 'self'" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231e3a2f'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='34' font-weight='bold' fill='%23f6f3ea' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="boot.js"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Prashanth Gowda G R","jobTitle":"Site Reliability Engineer / Platform Engineer","email":"mailto:prashanthgowda603@gmail.com","url":"https://prashanthgowdagr.github.io/","image":"https://prashanthgowdagr.github.io/prashanth.jpg","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/prashanthgowdagr","https://github.com/prashanthgowdagr"],"alumniOf":{"@type":"CollegeOrUniversity","name":"SJBIT, Visvesvaraya Technological University"},"knowsAbout":["AWS","Kubernetes","EKS","Terraform","Apache Kafka","Apache Airflow","Apache NiFi","GitLab CI/CD","Argo CD","Observability","Site Reliability Engineering"]}
+  </script>
 </head>
 <body>
-  <!-- Accessibility: Skip link -->
-  <a href="#top" class="skip-link">Skip to main content</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <div class="page-shell">
-    <!-- Top Gamma-like nav -->
-    <header class="top-nav">
-      <div class="top-nav-inner">
-        <div class="brand-mark">
-          <div class="brand-logo-circle"><span></span></div>
-          <span>Prashanth · Portfolio</span>
+  <header class="topbar" id="top">
+    <a class="brand" href="#top" aria-label="Prashanth Gowda G R, back to top">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span class="brand-text">Prashanth Gowda G&nbsp;R</span>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#systems">Systems</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="topbar-right">
+      <span class="clock" title="Bengaluru time"><span class="dot" aria-hidden="true"></span>Bengaluru <time id="ist-clock">--:--</time> IST</span>
+      <a class="btn btn-small btn-solid" href="resume.html">Resume</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <div class="hero-copy reveal">
+        <p class="status-line"><span class="dot" aria-hidden="true"></span> Consultant at Deloitte · Bengaluru, India</p>
+        <h1>Prashanth<br />Gowda G&nbsp;R</h1>
+        <p class="role-line">Site Reliability &amp; Platform Engineer</p>
+        <p class="hero-lede">I run the platforms other teams ship on. For 5.5+ years I have built and operated AWS and Kubernetes infrastructure in production — cluster migrations with zero-downtime cutovers, data platforms on Kafka, Airflow and NiFi, and the CI/CD and observability that keep releases boring.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#work">See selected work</a>
+          <a class="btn btn-outline" href="resume.html">Read the resume</a>
         </div>
-
-        <!-- Mobile hamburger toggle -->
-        <button class="hamburger" aria-label="Toggle navigation menu" onclick="this.classList.toggle('active');this.nextElementSibling.classList.toggle('open');">
-          <span></span><span></span><span></span>
-        </button>
-
-        <nav class="nav-links" aria-label="Main navigation">
-          <a href="#experience" class="nav-link">Experience</a>
-          <a href="#skills" class="nav-link">Skills</a>
-          <a href="#projects" class="nav-link">Projects</a>
-          <a href="#education" class="nav-link">Education</a>
-        </nav>
-
-        <div class="nav-actions">
-          <!-- Let’s connect now correctly scrolls to Contact section at bottom -->
-          <a href="#contact" class="nav-ghost">Let’s connect</a>
-          <!-- Download Resume button (expects the PDF in same path in repo) -->
-          <a href="Prashanth_Gowda_GR_CV.pdf" class="nav-cta" download="Prashanth_Gowda_GR_Resume.pdf">
-            Download Resume
-          </a>
-        </div>
+        <p class="hero-contact">
+          <a href="mailto:prashanthgowda603@gmail.com">prashanthgowda603@gmail.com</a>
+          <button class="copy-btn" type="button" data-copy="prashanthgowda603@gmail.com" aria-label="Copy email address">Copy</button>
+        </p>
       </div>
-    </header>
-
-    <!-- HERO -->
-    <section class="card hero-card" id="top">
-      <div class="card-inner hero-layout">
-        <div class="hero-main">
-          <div>
-            <div class="hero-role">Site Reliability &amp; DevOps Engineer</div>
-            <div class="hero-name-row">
-              <img src="prashanth.jpg" alt="Prashanth Gowda G R — Site Reliability and DevOps Engineer" class="hero-photo" width="110" height="110" loading="eager" />
-              <h1 class="hero-name">Prashanth&nbsp;Gowda&nbsp;G&nbsp;R</h1>
-            </div>
-            <p class="hero-tagline">
-              I design, automate, and maintain cloud infrastructure across AWS and Azure,
-              using Kubernetes, Terraform, GitLab CI/CD, and modern monitoring to deliver
-              reliable, scalable, and secure systems with 99.9%+ uptime.
-            </p>
-          </div>
-
-          <div class="hero-badges">
-            <span class="badge">
-              <span class="badge-dot"></span>
-              5+ years · Cloud, SRE &amp; DevOps
-            </span>
-            <span class="badge">
-              <span class="badge-dot"></span>
-              AWS · Azure · Kubernetes
-            </span>
-            <span class="badge">
-              <span class="badge-dot"></span>
-              Terraform · GitLab CI/CD · Automation
-            </span>
-          </div>
-
-          <div class="hero-actions">
-            <a href="#experience" class="btn btn-primary">
-              <span class="btn-icon">⬇</span>
-              View my experience
-            </a>
-            <!-- Also scrolls to contact section now -->
-            <a href="#contact" class="btn btn-ghost">
-              <span class="btn-icon">✉</span>
-              Contact me
-            </a>
-          </div>
-
-          <div class="hero-contact" id="contact-hero">
-            <div class="contact-item">
-              <span class="contact-label">Email</span>
-              <a href="mailto:&#80;rashanthgowda603&#64;gmail&#46;com" class="contact-link">
-                &#80;rashanthgowda603&#64;gmail&#46;com
-              </a>
-            </div>
-            <div class="contact-item">
-              <span class="contact-label">Phone</span>
-              <a href="tel:+918748077907" class="contact-link">+91&nbsp;87480&nbsp;77907</a>
-            </div>
-            <div class="contact-item">
-              <span class="contact-label">Location</span>
-              <span>Bengaluru, Karnataka, India</span>
-            </div>
-            <div class="contact-item">
-              <span class="contact-label">LinkedIn</span>
-              <a href="https://www.linkedin.com/in/prashanthgowdagr" target="_blank" rel="noopener noreferrer"
-                 class="contact-link">
-                linkedin.com/in/prashanthgowdagr
-              </a>
-            </div>
-          </div>
+      <figure class="hero-photo reveal">
+        <div class="photo-frame">
+          <img src="prashanth.jpg" alt="Prashanth Gowda G R standing on a grassy ridge in the Western Ghats, Karnataka, with monsoon clouds over the hills" width="3000" height="4000" fetchpriority="high" />
         </div>
-
-        <aside class="hero-side">
-          <div class="stats-grid">
-            <div class="stat-pill">
-              <div class="stat-label">Role focus</div>
-              <div class="stat-value">SRE / DevOps / Platform</div>
-            </div>
-            <div class="stat-pill">
-              <div class="stat-label">Current role</div>
-              <div class="stat-value">Engineer I · PowerSchool</div>
-            </div>
-            <div class="stat-pill">
-              <div class="stat-label">Cloud footprint</div>
-              <div class="stat-value">AWS &amp; Azure</div>
-            </div>
-            <div class="stat-pill">
-              <div class="stat-label">Infra scale</div>
-              <div class="stat-value">50+ prod servers</div>
-            </div>
-          </div>
-
-          <div class="hero-tag-card">
-            <strong>How I work:</strong> I use DevOps and SRE principles to bridge development
-            and operations, implementing scalable cloud architectures, proactive monitoring,
-            and secure automation workflows so teams can deploy faster, recover quicker,
-            and scale smarter.
-          </div>
-        </aside>
-      </div>
+        <figcaption>
+          <span>Western Ghats, Karnataka — off the pager.</span>
+          <span class="fig-now">Now running: EKS · Kafka · Airflow · NiFi</span>
+        </figcaption>
+      </figure>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section class="card" id="experience">
-      <div class="card-inner">
-        <div class="card-header">
-          <div class="card-title-wrap">
-            <div class="card-eyebrow">Experience</div>
-            <h2 class="card-title">Operational excellence across cloud &amp; platforms</h2>
-            <p class="card-subtitle">
-              Designing, automating, and supporting AWS &amp; Azure infrastructure with a strong focus
-              on uptime, observability, and release reliability.
-            </p>
-          </div>
-          <div class="pill">
-            <span class="pill-dot"></span>
-            2021 &rarr; Present
-          </div>
-        </div>
-
-        <div class="timeline">
-          <!-- PowerSchool - Experience Group -->
-          <article class="timeline-item">
-            <div class="timeline-node"></div>
-            <div class="timeline-org" style="font-size: 1.1rem; color: #f1f5f9;">PowerSchool</div>
-            <div class="timeline-meta">May 2022 &mdash; Present</div>
-            
-            <div class="nested-roles">
-              <!-- Role 1 -->
-              <div class="nested-role">
-                <div class="timeline-role">Engineer I &mdash; Site Reliability &amp; DevOps</div>
-                <div class="timeline-meta">April 2025 &mdash; Present</div>
-                <ul class="timeline-points">
-                  <li>
-                    Manage and support cloud and on-prem deployments across AWS, Azure, and Kubernetes,
-                    ensuring stable, repeatable releases for core education products.
-                  </li>
-                  <li>
-                    Own and evolve GitLab CI/CD pipelines so that builds, tests, and deployments are
-                    predictable and fully automated across environments.
-                  </li>
-                  <li>
-                    Use Terraform to provision and maintain infrastructure-as-code, keeping environments
-                    consistent and auditable.
-                  </li>
-                  <li>
-                    Monitor production workloads with New Relic, CloudWatch, and internal alerting tools
-                    to maintain 99.9%+ uptime and fast incident response.
-                  </li>
-                  <li>
-                    Collaborate with development and support teams to smooth product rollouts and reduce
-                    operational toil via automation and better runbooks.
-                  </li>
-                </ul>
-              </div>
-
-              <!-- Role 2 -->
-              <div class="nested-role">
-                <div class="timeline-role">Associate Engineer II · DevOps &amp; Automation</div>
-                <div class="timeline-meta">April 2024 &mdash; March 2025</div>
-                <ul class="timeline-points">
-                  <li>
-                    Contributed to Terraform and Ansible configurations to standardize cloud infra
-                    deployments across AWS and Azure.
-                  </li>
-                  <li>
-                    Helped integrate Freshservice with Salesforce and Microsoft 365 using Azure Logic Apps,
-                    simplifying approvals and workflow automation.
-                  </li>
-                  <li>
-                    Supported an AWS Lex chatbot initiative by testing Lambda, Kendra, and S3 integrations
-                    for internal ticket automation and knowledge retrieval.
-                  </li>
-                  <li>
-                    Participated in the migration of GitLab from on-prem to SaaS, ensuring pipelines and
-                    projects moved with minimal disruption.
-                  </li>
-                  <li>
-                    Assisted with maintaining CI/CD workflows and troubleshooting build/deployment issues
-                    across dev, QA, and production.
-                  </li>
-                </ul>
-              </div>
-
-              <!-- Role 3 -->
-              <div class="nested-role">
-                <div class="timeline-role">Associate Engineer I · Cloud Operations</div>
-                <div class="timeline-meta">May 2022 &mdash; March 2024</div>
-                <ul class="timeline-points">
-                  <li>
-                    Supported day-to-day operations of AWS and Azure infrastructure, including provisioning
-                    and environment setup for development and testing teams.
-                  </li>
-                  <li>
-                    Helped maintain CI/CD pipelines in Jenkins and GitLab, keeping build and deployment
-                    cycles smooth and reliable.
-                  </li>
-                  <li>
-                    Monitored system health using New Relic and CloudWatch, contributing to early detection
-                    and resolution of performance issues.
-                  </li>
-                  <li>
-                    Wrote shell and Python scripts to automate repetitive operational tasks, reducing manual
-                    work for the team.
-                  </li>
-                  <li>
-                    Learned and applied Terraform, Linux, and Ansible on real automation use cases under
-                    guidance from senior engineers.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <!-- Anthology -->
-          <article class="timeline-item">
-            <div class="timeline-node"></div>
-            <div class="timeline-role">Associate System Engineer</div>
-            <div class="timeline-org">Anthology Inc · India</div>
-            <div class="timeline-meta">June 2021 &mdash; May 2022</div>
-            <ul class="timeline-points">
-              <li>
-                Managed and maintained Windows servers to ensure stability, security, and optimal performance
-                for enterprise applications.
-              </li>
-              <li>
-                Configured and applied SSL certificates in IIS Server Manager, securing web apps and
-                improving encryption standards.
-              </li>
-              <li>
-                Used Azure Storage Explorer to extract and analyze logs for troubleshooting server and
-                application issues efficiently.
-              </li>
-              <li>
-                Optimized database performance by cleaning up databases, managing permissions, and resolving
-                DB-related issues to maintain integrity.
-              </li>
-              <li>
-                Collaborated with cross-functional teams on product quality, test processes, and reliability
-                improvements, and provided technical support to system users.
-              </li>
-            </ul>
-          </article>
-
-          <!-- Apponix -->
-          <article class="timeline-item">
-            <div class="timeline-node"></div>
-            <div class="timeline-role">Trainee &mdash; Cloud &amp; Infrastructure</div>
-            <div class="timeline-org">Apponix Technologies · Bengaluru, India</div>
-            <div class="timeline-meta">December 2020 &mdash; May 2021</div>
-            <ul class="timeline-points">
-              <li>
-                Completed hands-on training focused on foundational cloud, Windows Server, and DevOps skills,
-                preparing for entry into SRE/DevOps roles.
-              </li>
-            </ul>
-          </article>
-        </div>
-      </div>
+    <section class="proof wrap" aria-label="Track record in numbers">
+      <div class="proof-item reveal"><p class="proof-num">5.5+</p><p class="proof-label">years in production, since June 2021</p></div>
+      <div class="proof-item reveal"><p class="proof-num">500+</p><p class="proof-label">Linux servers patched every month via Tanium</p></div>
+      <div class="proof-item reveal"><p class="proof-num">200+</p><p class="proof-label">developers moved to GitLab SaaS, zero downtime</p></div>
+      <div class="proof-item reveal"><p class="proof-num">99.9%</p><p class="proof-label">uptime across 50+ production servers at PowerSchool</p></div>
     </section>
 
-    <!-- SKILLS / STACK -->
-    <section class="card" id="skills">
-      <div class="card-inner two-col">
-        <div>
-          <div class="card-header">
-            <div class="card-title-wrap">
-              <div class="card-eyebrow">Core competencies</div>
-              <h2 class="card-title">Cloud, platforms &amp; automation stack</h2>
-              <p class="card-subtitle">
-                A practical toolkit for building reliable, observable, and maintainable systems.
-              </p>
-            </div>
-          </div>
-
-          <div class="pill-section">
-            <div>
-              <div class="pill-group-label">Cloud platforms</div>
-              <div class="pill-row">
-                <span class="tag tag-strong">AWS &mdash; EC2, S3, RDS, Lambda, Systems Manager</span>
-                <span class="tag">Azure App Services</span>
-                <span class="tag">Azure Logic Apps</span>
-                <span class="tag">Azure Monitor</span>
-              </div>
-            </div>
-
-            <div>
-              <div class="pill-group-label">Containers &amp; orchestration</div>
-              <div class="pill-row">
-                <span class="tag tag-strong">Docker</span>
-                <span class="tag tag-strong">Kubernetes (EKS, AKS)</span>
-                <span class="tag">Argo CD</span>
-              </div>
-            </div>
-
-            <div>
-              <div class="pill-group-label">Infrastructure as code &amp; config</div>
-              <div class="pill-row">
-                <span class="tag tag-strong">Terraform</span>
-                <span class="tag">Terragrunt</span>
-                <span class="tag">Ansible / Ansible AWX</span>
-              </div>
-            </div>
-
-            <div>
-              <div class="pill-group-label">CI/CD &amp; version control</div>
-              <div class="pill-row">
-                <span class="tag tag-strong">GitLab CI/CD</span>
-                <span class="tag">Jenkins</span>
-                <span class="tag">Git</span>
-              </div>
-            </div>
-
-            <div>
-              <div class="pill-group-label">Observability &amp; logging</div>
-              <div class="pill-row">
-                <span class="tag tag-strong">New Relic</span>
-                <span class="tag tag-strong">CloudWatch</span>
-                <span class="tag">ELK / Kibana</span>
-                <span class="tag">Prometheus</span>
-                <span class="tag">Grafana</span>
-                <span class="tag">Azure Monitor</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <aside>
-          <div class="pill-section">
-            <div>
-              <div class="pill-group-label">Automation &amp; scripting</div>
-              <div class="pill-row">
-                <span class="tag tag-strong">Python</span>
-                <span class="tag">Bash</span>
-                <span class="tag">PowerShell</span>
-                <span class="tag">Power Automate (RPA)</span>
-              </div>
-            </div>
-
-            <div>
-              <div class="pill-group-label">Load balancing &amp; web</div>
-              <div class="pill-row">
-                <span class="tag tag-strong">NGINX</span>
-                <span class="tag">HAProxy</span>
-                <span class="tag">F5</span>
-                <span class="tag">Apache</span>
-                <span class="tag">IIS</span>
-              </div>
-            </div>
-
-            <div>
-              <div class="pill-group-label">Data &amp; analytics</div>
-              <div class="pill-row">
-                <span class="tag">Qlik</span>
-                <span class="tag">HVR</span>
-                <span class="tag">Snowflake</span>
-              </div>
-            </div>
-
-            <div>
-              <div class="pill-group-label">Ways of working</div>
-              <div class="pill-row">
-                <span class="tag">Production incident response</span>
-                <span class="tag">Release engineering</span>
-                <span class="tag">Infra design &amp; reviews</span>
-                <span class="tag">SRE &amp; DevOps practices</span>
-              </div>
-            </div>
-          </div>
-        </aside>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Kubernetes</span><span>AWS EKS</span><span>Terraform</span><span>Apache Kafka</span><span>Apache Airflow</span><span>Apache NiFi</span><span>Argo CD</span><span>GitLab CI/CD</span><span>Harness</span><span>HashiCorp Vault</span><span>Prometheus</span><span>Grafana</span><span>Snowflake</span><span>Azure AKS</span>
+        <span>Kubernetes</span><span>AWS EKS</span><span>Terraform</span><span>Apache Kafka</span><span>Apache Airflow</span><span>Apache NiFi</span><span>Argo CD</span><span>GitLab CI/CD</span><span>Harness</span><span>HashiCorp Vault</span><span>Prometheus</span><span>Grafana</span><span>Snowflake</span><span>Azure AKS</span>
       </div>
-    </section>
+    </div>
 
-    <!-- PROJECTS -->
-    <section class="card" id="projects">
-      <div class="card-inner">
-        <div class="card-header">
-          <div class="card-title-wrap">
-            <div class="card-eyebrow">Selected work</div>
-            <h2 class="card-title">Projects that showcase my approach</h2>
-            <p class="card-subtitle">
-              A mix of platform engineering, automation, observability, and AI-assisted operations.
-            </p>
-          </div>
-        </div>
-
-        <div class="project-grid">
-          <article class="project-card">
-            <div class="project-title">Multi-source AI-powered Support Chatbot</div>
-            <div class="project-meta">AWS Lex · Kendra · Lambda · Freshservice API · Bedrock (Claude)</div>
-            <p class="project-body">
-              Built a personalized chatbot that connects to Confluence, SharePoint, S3, websites, and
-              Freshservice. AWS Lex handles conversations; Kendra and Lambda retrieve content from
-              multiple sources; and Claude on Bedrock summarizes and simplifies responses for end users.
-              This reduced ticket creation friction and made internal knowledge instantly discoverable.
-            </p>
-          </article>
-
-          <article class="project-card">
-            <div class="project-title">End-to-end CI/CD for Containerized Apps</div>
-            <div class="project-meta">Jenkins · GitLab · Docker · Kubernetes · Grafana</div>
-            <p class="project-body">
-              Integrated Jenkins, GitLab, Docker, and Kubernetes to build a robust CI/CD pipeline for
-              production, QA, and dev environments. Automated build, test, and deploy stages, and wired
-              them into Grafana dashboards for live deployment health and performance visibility.
-            </p>
-          </article>
-        </div>
+    <section class="section wrap" id="systems">
+      <div class="section-head reveal">
+        <p class="section-index">01 — Systems</p>
+        <h2>Production, in four layers.</h2>
+        <p class="section-lede">Most of my week sits in one of these four. Pick a layer to see what the work actually looks like.</p>
       </div>
-    </section>
-
-    <!-- EDUCATION & CERTIFICATIONS -->
-    <section class="card" id="education">
-      <div class="card-inner two-col">
-        <div>
-          <div class="card-header">
-            <div class="card-title-wrap">
-              <div class="card-eyebrow">Education</div>
-              <h2 class="card-title">Foundations</h2>
-              <p class="card-subtitle">
-                Electrical &amp; Electronics engineering background with a strong pivot into Cloud,
-                SRE, and DevOps.
-              </p>
-            </div>
-          </div>
-
-          <div class="section-body">
-            <p><strong>Visvesvaraya Technological University (SJBIT)</strong></p>
-            <p>Bachelor of Engineering &mdash; Electrical and Electronics Engineering</p>
-            <p>2017 &mdash; 2020</p>
-          </div>
+      <div class="systems reveal">
+        <div class="systems-tabs" role="tablist" aria-label="Production layers">
+          <button role="tab" id="tab-platform" aria-controls="panel-systems" aria-selected="true" data-layer="platform"><span>01</span>Platform</button>
+          <button role="tab" id="tab-delivery" aria-controls="panel-systems" aria-selected="false" data-layer="delivery" tabindex="-1"><span>02</span>Delivery</button>
+          <button role="tab" id="tab-data" aria-controls="panel-systems" aria-selected="false" data-layer="data" tabindex="-1"><span>03</span>Data platform</button>
+          <button role="tab" id="tab-reliability" aria-controls="panel-systems" aria-selected="false" data-layer="reliability" tabindex="-1"><span>04</span>Reliability</button>
         </div>
-
-        <aside>
-          <div class="card-header">
-            <div class="card-title-wrap">
-              <div class="card-eyebrow">Certifications &amp; learning</div>
-              <h2 class="card-title">Continuously upleveling</h2>
-            </div>
-          </div>
-
-          <ul class="cert-list">
-            <li>
-              <span class="bullet-dot"></span>
-              <span>
-                <span class="cert-label">Introduction to Artificial Intelligence</span> &mdash; Udemy
-              </span>
-            </li>
-            <li>
-              <span class="bullet-dot"></span>
-              <span>
-                <span class="cert-label">Kubernetes for the Absolute Beginners &mdash; Hands-on</span> &mdash; Udemy
-              </span>
-            </li>
-            <li>
-              <span class="bullet-dot"></span>
-              <span>
-                <span class="cert-label">GitLab CI &mdash; Complete Hands-On for CI/CD &amp; DevOps</span> &mdash; Udemy
-              </span>
-            </li>
-            <li>
-              <span class="bullet-dot"></span>
-              <span>
-                <span class="cert-label">Understanding APIs and RESTful APIs</span> &mdash; Crash Course
-              </span>
-            </li>
-            <li>
-              <span class="bullet-dot"></span>
-              <span>
-                <span class="cert-label">Prepare for MCSA: Windows Server 2016 (70-740, 70-741, 70-742)</span>
-              </span>
-            </li>
+        <div class="systems-panel" role="tabpanel" id="panel-systems" aria-labelledby="tab-platform">
+          <h3 id="layer-title">The ground everything stands on</h3>
+          <p id="layer-body">AWS infrastructure for large-scale data-engineering workloads, and the Kubernetes clusters on top of it. I have migrated a full application and its databases from one EKS cluster to another with a zero-downtime cutover, and designed the disaster-recovery failover environment behind it.</p>
+          <ul id="layer-list">
+            <li>EKS and AKS clusters, Helm deployments, Vault secrets</li>
+            <li>Terraform and HCP Terraform across multiple environments and accounts</li>
+            <li>EC2, EMR, RDS, S3, ALB and Auto Scaling for data workloads</li>
+            <li>Cross-account S3 setups and Snowflake-to-S3 storage integrations</li>
           </ul>
-        </aside>
+          <p class="layer-tools" id="layer-tools">AWS · EKS · AKS · Helm · Terraform · HCP Terraform · Vault · Docker</p>
+        </div>
       </div>
     </section>
 
-    <!-- CLOSING / CONTACT -->
-    <section class="card" id="contact">
-      <div class="card-inner two-col">
-        <div>
-          <div class="card-header">
-            <div class="card-title-wrap">
-              <div class="card-eyebrow">Next step</div>
-              <h2 class="card-title">Let’s build reliable systems together</h2>
-              <p class="card-subtitle">
-                I’m interested in SRE, DevOps, and platform engineering roles where I can own
-                infrastructure, reliability, and developer experience.
-              </p>
-            </div>
-          </div>
+    <section class="section section-dark" id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="section-index">02 — Selected work</p>
+          <h2>Three migrations and a chatbot.</h2>
+          <p class="section-lede">The pattern in my work: move the thing nobody wants to touch, without anyone noticing.</p>
+        </div>
 
-          <ul class="list">
-            <li>
-              <span class="bullet-dot"></span>
-              <span>Designing &amp; reviewing cloud architectures on AWS and Azure.</span>
-            </li>
-            <li>
-              <span class="bullet-dot"></span>
-              <span>Implementing GitLab- or Jenkins-based CI/CD for containerized workloads.</span>
-            </li>
-            <li>
-              <span class="bullet-dot"></span>
-              <span>Centralizing logging, metrics, and alerting for faster incident response.</span>
-            </li>
-            <li>
-              <span class="bullet-dot"></span>
-              <span>Automating repetitive runbooks with Python, Bash, and Power Automate.</span>
-            </li>
+        <article class="case reveal">
+          <p class="case-num">01</p>
+          <div class="case-main">
+            <h3>EKS cluster migration and disaster recovery</h3>
+            <p class="case-where">Deloitte · 2026</p>
+            <p>Migrated an entire application and its databases from one EKS cluster to another — Helm chart deployments, HashiCorp Vault secrets integration, and Harness plus GitHub Actions pipelines — then designed a resilient EKS-based disaster-recovery failover environment behind the new cluster.</p>
+            <p class="case-tools">EKS · Helm · Vault · Harness · GitHub Actions · Terraform</p>
+          </div>
+          <p class="case-outcome"><strong>Zero</strong><span>downtime at cutover</span></p>
+        </article>
+
+        <article class="case reveal">
+          <p class="case-num">02</p>
+          <div class="case-main">
+            <h3>Internal AI chatbot, built from scratch</h3>
+            <p class="case-where">PowerSchool</p>
+            <p>A Slack app with an AWS backend, using Amazon Bedrock Knowledge Bases with Claude Sonnet 2.5, connected to Confluence, SharePoint, ServiceNow ticket data and S3 internal documentation. Employees query company knowledge and support information directly from Slack, with RAG-based retrieval and summarisation.</p>
+            <p class="case-tools">Amazon Bedrock · Claude Sonnet 2.5 · Slack · AWS · RAG</p>
+          </div>
+          <p class="case-outcome"><strong>4</strong><span>knowledge sources, one Slack window</span></p>
+        </article>
+
+        <article class="case reveal">
+          <p class="case-num">03</p>
+          <div class="case-main">
+            <h3>GitLab, self-hosted to SaaS</h3>
+            <p class="case-where">PowerSchool</p>
+            <p>Led the migration of GitLab from self-hosted to SaaS for the whole engineering org, and separately automated cross-platform deployments with GitLab CI/CD and Kubernetes. The migration landed without a maintenance window; deployments got faster after it.</p>
+            <p class="case-tools">GitLab CI/CD · Kubernetes · Argo CD · Ansible</p>
+          </div>
+          <p class="case-outcome"><strong>200+</strong><span>developers moved, zero downtime · 30% faster deployments</span></p>
+        </article>
+
+        <div class="case-strip reveal">
+          <p><strong>Also:</strong> Bash automation pipelines for IAM policy and role management — auditable, approval-based production changes without direct AWS console access.</p>
+          <p class="case-strip-num">~10 min → 2–3 min <span>per change</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="experience">
+      <div class="section-head reveal">
+        <p class="section-index">03 — Experience</p>
+        <h2>Where I have worked.</h2>
+        <p class="section-lede">Three employers, one direction: from keeping servers alive to owning the platform.</p>
+      </div>
+
+      <details class="job reveal" open>
+        <summary>
+          <span class="job-dates">Feb 2026 — Present</span>
+          <span class="job-title">Consultant <span class="job-company">· Deloitte</span></span>
+          <span class="job-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="job-body">
+          <p class="job-summary">AWS platform and data-engineering infrastructure for large-scale workloads.</p>
+          <ul>
+            <li>Architect and manage AWS infrastructure (EC2, EKS, EMR, RDS, S3, ALB, ASG) supporting large-scale data-engineering workloads; provision with Terraform and HCP Terraform across environments and client accounts.</li>
+            <li>Operate Apache Kafka in production across self-managed clusters and Confluent Cloud: consumer-lag management via Dynatrace alerts, offset resets with application teams, broker patching and certificate management.</li>
+            <li>Run the Cloudera NiFi platform — backend servers, flow operations, SFTP ingestion and Salesforce integrations — and migrated NiFi user management from the built-in database to LDAP.</li>
+            <li>Patch 500+ internal Linux servers monthly with Tanium, including NiFi and Airflow servers, with scheduled production and non-production restarts.</li>
+            <li>Create and maintain Airflow DAGs on Astronomer deployed on EKS, orchestrating EMR Spark jobs; handle deployments and Astronomer version upgrades via Docker images.</li>
+            <li>Snowflake administration and production change support, including user management and cross-account S3 storage integrations.</li>
+            <li>Monitor EKS with CloudWatch Container Insights, Logs Insights, metric filters and alarms; resolve AWS Transfer Family SFTP incidents.</li>
+          </ul>
+          <p class="job-tags">EKS · Kafka · Airflow · NiFi · Terraform · Harness · Snowflake · Tanium</p>
+        </div>
+      </details>
+
+      <details class="job reveal">
+        <summary>
+          <span class="job-dates">June 2022 — Feb 2026</span>
+          <span class="job-title">Site Reliability Engineer I <span class="job-company">· PowerSchool</span></span>
+          <span class="job-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="job-body">
+          <p class="job-summary">Product-based edtech. High-availability AWS infrastructure, releases, and a lot of automation.</p>
+          <ul>
+            <li>Architected high-availability infrastructure for 50+ production servers with AWS Systems Manager and Fleet Manager, achieving 99.9% uptime; supported the AKS-to-EKS workload migration.</li>
+            <li>Released applications to Kubernetes with zero downtime using Ansible and Argo CD, holding SLA and SLO targets.</li>
+            <li>Used GitHub Actions for application deployments and data flows from multiple sources into Snowflake.</li>
+            <li>Centralised logging into Kibana with the ELK stack, plus Ansible AWX logging across 100+ AWS and Azure VMs.</li>
+            <li>Cut latency 20% through NGINX configuration and SSL automation; automated database refresh workflows, reducing import time 40%.</li>
+            <li>Engineered Qlik and HVR ETL replication to Snowflake at 99.9% accuracy; built Power Automate RPA that removed 40% of manual operations.</li>
+          </ul>
+          <p class="job-tags">AWS · Kubernetes · Argo CD · GitLab · GitHub Actions · ELK · NGINX</p>
+        </div>
+      </details>
+
+      <details class="job reveal">
+        <summary>
+          <span class="job-dates">June 2021 — May 2022</span>
+          <span class="job-title">Associate System Engineer <span class="job-company">· Anthology</span></span>
+          <span class="job-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="job-body">
+          <p class="job-summary">Where it started: Azure, Windows servers, and learning what production means.</p>
+          <ul>
+            <li>Implemented enterprise-wide logging with Azure Blob Storage and Azure Monitor.</li>
+            <li>Managed deployments across Azure App Services and on-premises IIS environments.</li>
+            <li>Orchestrated Ansible playbooks for automated deployment across cloud and on-premises; automated SQL maintenance, reducing manual database operations 40%.</li>
+            <li>Managed the SSL certificate lifecycle and automated renewals for 50+ applications.</li>
+          </ul>
+          <p class="job-tags">Azure · Ansible · IIS · SSL automation</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="section wrap" id="stack">
+      <div class="section-head reveal">
+        <p class="section-index">04 — Stack</p>
+        <h2>The toolkit, grouped honestly.</h2>
+        <p class="section-lede">Everything below is something I have run or shipped with in production, not a keyword list.</p>
+      </div>
+      <dl class="stack-table reveal">
+        <div><dt>Cloud platforms</dt><dd>AWS (EKS, EC2, EMR, RDS, S3, Lambda, IAM, VPC, Systems Manager, Transfer Family) · Azure (AKS, App Services, Logic Apps, Monitor)</dd></div>
+        <div><dt>Containers</dt><dd>Kubernetes (EKS, AKS) · Docker · Helm · Argo CD</dd></div>
+        <div><dt>Infrastructure as code</dt><dd>Terraform · HCP Terraform · Ansible AWX · Tanium</dd></div>
+        <div><dt>CI/CD</dt><dd>GitLab CI/CD · GitHub Actions · Harness · Jenkins</dd></div>
+        <div><dt>Observability</dt><dd>CloudWatch · Prometheus · Grafana · ELK Stack · New Relic · Dynatrace</dd></div>
+        <div><dt>Data and streaming</dt><dd>Apache Kafka (self-managed and Confluent Cloud) · Apache Airflow (Astronomer on EKS) · Apache NiFi (Cloudera) · EMR/Spark · Snowflake · Qlik · HVR</dd></div>
+        <div><dt>Secrets and security</dt><dd>HashiCorp Vault · AWS IAM · LDAP · SSL and certificate management</dd></div>
+        <div><dt>Scripting</dt><dd>Python · Bash · PowerShell · Power Automate</dd></div>
+        <div><dt>GenAI</dt><dd>Amazon Bedrock Knowledge Bases · Claude Sonnet 2.5 · RAG chatbots · Slack apps</dd></div>
+        <div><dt>Load balancing and web</dt><dd>NGINX · HAProxy · F5 · Apache · IIS</dd></div>
+      </dl>
+
+      <div class="credentials reveal">
+        <div>
+          <h3>Certifications</h3>
+          <ul>
+            <li><strong>Claude Certified Associate – Foundations (CCAO-F)</strong>, Anthropic — issued December 2026</li>
+            <li>AWS Certified Solutions Architect — in progress</li>
           </ul>
         </div>
-
-        <aside>
-          <div class="section-body">
-            <p><strong>Contact</strong></p>
-            <p style="margin-top:0.35rem;">
-              Email:
-              <a class="contact-link" href="mailto:&#80;rashanthgowda603&#64;gmail&#46;com">
-                &#80;rashanthgowda603&#64;gmail&#46;com
-              </a>
-            </p>
-            <p>
-              Phone:
-              <a class="contact-link" href="tel:+918748077907">
-                +91&nbsp;87480&nbsp;77907
-              </a>
-            </p>
-            <p>
-              LinkedIn:
-              <a class="contact-link" href="https://www.linkedin.com/in/prashanthgowdagr" target="_blank" rel="noopener noreferrer">
-                linkedin.com/in/prashanthgowdagr
-              </a>
-            </p>
-
-            <div style="margin-top:0.8rem;">
-              <a href="#top" class="btn btn-ghost">
-                <span class="btn-icon">⬆</span>
-                Back to top
-              </a>
-            </div>
-          </div>
-        </aside>
+        <div>
+          <h3>Education</h3>
+          <ul>
+            <li><strong>B.E., Electrical and Electronics Engineering</strong> — SJBIT, Visvesvaraya Technological University, 2017–2020</li>
+            <li>An electrical engineer who ended up running cloud platforms. The systems thinking transferred.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <footer class="footer-note">
-      &copy; 2025 Prashanth Gowda G R &middot; Built with purpose &amp; precision.
-    </footer>
-  </div>
+    <section class="section wrap offpager">
+      <div class="offpager-inner reveal">
+        <p class="section-index">05 — Off the pager</p>
+        <h2>Waterfalls, ridges, and a camera.</h2>
+        <p>Outside production, I trek Karnataka — monsoon ridges, waterfalls, village roads — and film it as Shorts and Reels. It is the same instinct as SRE, honestly: go see the system with your own eyes before you trust the dashboard.</p>
+        <p class="offpager-links">
+          <a href="https://www.youtube.com/@prashanthgowdagr" target="_blank" rel="noopener">YouTube — Prashanth's day out</a>
+          <a href="https://www.instagram.com/prashanth_gowda_gr" target="_blank" rel="noopener">Instagram — @prashanth_gowda_gr</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <p class="section-index">06 — Contact</p>
+      <h2>Let's build systems<br />that stay up.</h2>
+      <p class="footer-lede">I am interested in SRE and platform engineering work where reliability, automation and developer experience are taken seriously. The fastest way to reach me is email.</p>
+      <p class="footer-email">
+        <a href="mailto:prashanthgowda603@gmail.com">prashanthgowda603@gmail.com</a>
+        <button class="copy-btn copy-btn-dark" type="button" data-copy="prashanthgowda603@gmail.com" aria-label="Copy email address">Copy</button>
+      </p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/prashanthgowdagr" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/prashanthgowdagr" target="_blank" rel="noopener">GitHub</a>
+        <a href="tel:+918748077907">+91 87480 77907</a>
+        <a href="resume.html">Resume</a>
+      </div>
+      <div class="footer-meta">
+        <p>© <span id="year">2026</span> Prashanth Gowda G R · Bengaluru, Karnataka, India</p>
+        <p>Plain HTML, CSS and JavaScript. No trackers. <a href="#top">Back to top</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
