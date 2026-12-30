@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prashanth-portfolio.q21.in/sitemap.xml
