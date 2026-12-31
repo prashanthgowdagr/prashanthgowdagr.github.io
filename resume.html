@@ -17,6 +17,7 @@
     body { font-family:"Space Grotesk",system-ui,sans-serif; background:var(--paper); color:var(--ink); line-height:1.55; }
     .toolbar { max-width:860px; margin:0 auto; padding:20px 24px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
     .toolbar a { color:var(--green); font-weight:600; text-underline-offset:4px; }
+    .toolbar-actions { display:flex; align-items:center; gap:18px; }
     .print-btn { font:inherit; font-weight:600; cursor:pointer; background:var(--green); color:#f6f3ea; border:1.5px solid var(--green); border-radius:2px; padding:10px 20px; transition:transform 80ms ease-out, background-color 140ms ease-out; }
     .print-btn:hover { background:#2c5545; }
     .print-btn:active { transform:scale(0.97); }
@@ -54,7 +55,10 @@
 <body>
   <div class="toolbar">
     <a href="index.html">← Back to portfolio</a>
-    <button class="print-btn" type="button" id="print-btn">Print / save as PDF</button>
+    <span class="toolbar-actions">
+      <a class="download-link" href="Prashanth_Gowda_GR_CV.pdf" download="Prashanth_Gowda_GR_Resume.pdf">Download PDF</a>
+      <button class="print-btn" type="button" id="print-btn">Print</button>
+    </span>
   </div>
 
   <main class="sheet">
